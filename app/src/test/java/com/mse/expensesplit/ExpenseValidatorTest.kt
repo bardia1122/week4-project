@@ -39,4 +39,17 @@ class ExpenseValidatorTest {
 
         assertNotNull(errors.participants)
     }
+
+    @Test
+    fun validate_blankTitle_returnsTitleError() {
+        val errors = ExpenseValidator.validate(
+            title = "   ",
+            amountText = "90000",
+            payerId = sara.id,
+            participantIds = listOf(sara.id),
+            members = members
+        )
+
+        assertNotNull(errors.title)
+    }
 }
