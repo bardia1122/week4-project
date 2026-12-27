@@ -20,6 +20,11 @@ object ExpenseValidator {
         } else {
             null
         }
+        val payerError = if (payerId == null || members.none { it.id == payerId }) {
+            "Choose who paid."
+        } else {
+            null
+        }
         val amount = amountText.trim().toLongOrNull()
         val amountError = if (amount == null || amount <= 0L) {
             "Amount must be a positive whole number of tomans"
@@ -37,6 +42,7 @@ object ExpenseValidator {
         return ExpenseErrors(
             title = titleError,
             amount = amountError,
+            payer = payerError,
             participants = participantsError
         )
     }
