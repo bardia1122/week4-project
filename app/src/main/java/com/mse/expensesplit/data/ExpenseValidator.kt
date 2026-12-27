@@ -21,6 +21,14 @@ object ExpenseValidator {
         } else {
             null
         }
-        return ExpenseErrors(amount = amountError)
+        val participantsError = if (
+            participantIds.isEmpty() ||
+            participantIds.none { id -> members.any { it.id == id } }
+        ) {
+            "Select at least one participant from the group"
+        } else {
+            null
+        }
+        return ExpenseErrors(amount = amountError, participants = participantsError)
     }
 }
